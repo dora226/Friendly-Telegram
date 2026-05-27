@@ -37,7 +37,7 @@ from aiogram.types import (  # skipcq: PYL-C0412
 
 from aiogram.types import Message as AiogramMessage
 
-from aiogram.utils.exceptions import Unauthorized
+from aiogram.exceptions import TelegramUnauthorizedError
 
 from . import utils
 import logging
@@ -653,7 +653,7 @@ class InlineManager:
             self.bot_username = (await self.bot.get_me()).username
             self._bot_username = self.bot_username  # This is a temporary alias so the
             # developers can adapt their code
-        except Unauthorized:
+        except TelegramUnauthorizedError:
             logger.critical("Token expired, revoking...")
             return await self._dp_revoke_token(False)
 
@@ -698,9 +698,9 @@ class InlineManager:
             nonlocal revoke, old
             try:
                 return await old(*args, **kwargs)
-            except aiogram.utils.exceptions.TerminatedByOtherGetUpdates:
+            except Exception:
                 await revoke()
-            except aiogram.utils.exceptions.Unauthorized:
+            except TelegramUnauthorizedError:
                 logger.critical("Got Unauthorized")
                 await self._stop()
 

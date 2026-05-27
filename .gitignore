@@ -26,4 +26,4 @@ config.json
 *.jpg
 *.jpeg
 *.webp
-*.webm
+*.webmvenv/\n*.bak\n*.tar.gz\n__pycache__/

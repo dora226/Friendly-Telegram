@@ -38,7 +38,7 @@ from telethon.tl.types import (
     MessageMediaWebPage,
 )
 
-from . import __main__
+
 from . import main
 import git
 
@@ -160,7 +160,7 @@ def escape_quotes(text):
 
 def get_base_dir():
     """Get directory of this file"""
-    return get_dir(__main__.__file__)
+    return os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 
 
 def get_dir(mod):
